@@ -39,6 +39,27 @@ const GLYPH = {
 const Icon = ({ name }) => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{GLYPH[name]}</svg>
 );
+// The mark: a health cross carrying three bars of a voice waveform.
+const Logo = () => (
+  <svg className="logo" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M12 2.5h8a2.5 2.5 0 0 1 2.5 2.5v4.5H27a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-4.500V27a2.500 2.500 0 0 1-2.500 2.500h-8A2.500 2.500 0 0 1 9.500 27v-4.500H5A2.500 2.500 0 0 1 2.500 20v-8A2.500 2.500 0 0 1 5 9.500h4.500V5A2.500 2.500 0 0 1 12 2.500z" />
+    <g fill="var(--color-surface)">
+      <rect x="10.4" y="13" width="2.600" height="6" rx="1.300" />
+      <rect x="14.700" y="9.500" width="2.600" height="13" rx="1.300" />
+      <rect x="19" y="13" width="2.600" height="6" rx="1.300" />
+    </g>
+  </svg>
+);
+
+// Progress ring around a bed number: five arcs, one per field.
+const R = 25, C = 2 * Math.PI * R, ARC = C / 5 - 5;
+const Ring = ({ states }) => (
+  <svg className="ring" viewBox="0 0 56 56" aria-hidden="true">
+    {states.map((st, i) => (
+      <circle key={i} cx="28" cy="28" r={R} data-s={st} strokeDasharray={`${ARC} ${C - ARC}`} transform={`rotate(${-90 + i * 72 + 3} 28 28)`} />
+    ))}
+  </svg>
+);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function Page() {
@@ -185,20 +206,10 @@ export default function Page() {
   return (
     <div className="app">
       <header className="bar">
-        <h1>Matron</h1>
-        <span className="ward">Ward 3</span>
-        {state.shift === "outgoing" && (
-          <ol className="steps" aria-label="Handover steps">
-            {STEPS.map((name, i) => (
-              <li key={name} data-state={i < step ? "done" : i === step ? "now" : undefined} aria-current={i === step ? "step" : undefined}>
-                <span>{i < step ? "✓" : i + 1}</span>{name}
-              </li>
-            ))}
-          </ol>
-        )}
+        <span className="brand"><Logo /><h1>Matron</h1></span>
         <p className="shift" aria-live="polite">
           <strong>{nurse}</strong>
-          <span>{state.shift === "incoming" ? "Taking charge" : state.phase === "saved" ? `Saved ${state.saved.at}` : "Giving charge"}</span>
+          <span>Ward 3 · {state.shift === "incoming" ? "Taking charge" : state.phase === "saved" ? `Saved ${state.saved.at}` : "Giving charge"}</span>
         </p>
       </header>
 
@@ -209,11 +220,8 @@ export default function Page() {
             const said = FIELDS.filter((f) => b.fields[f]).length;
             return (
               <button key={n} className="chip" aria-pressed={n === shown} aria-label={`Bed ${n}, ${said} of ${FIELDS.length} said${open ? `, ${open} pending` : ""}`} onClick={() => goTo(Number(n))}>
-                <span className="chip-num"><small>Bed</small>{n}</span>
-                <span className="marks">
-                  {FIELDS.map((f) => <i key={f} data-s={b.fields[f] ? "on" : showGaps ? "gap" : undefined}><Icon name={f} /></i>)}
-                </span>
-                <span className="tally" data-s={said === FIELDS.length ? "on" : showGaps ? "gap" : undefined}>{said}/{FIELDS.length}</span>
+                <Ring states={FIELDS.map((f) => (b.fields[f] ? "on" : showGaps ? "gap" : undefined))} />
+                <span className="chip-num">{n}</span>
                 {open > 0 && <span className="count">{open}</span>}
               </button>
             );
@@ -259,6 +267,12 @@ export default function Page() {
                 {reply.length > 3 && <li className="more">and {reply.length - 3} more, shown on the board</li>}
               </ul>
             </div>
+            {state.shift === "outgoing" && step < 4 && (
+              <p className="stepline">
+                <span className="segs">{STEPS.map((name, i) => <i key={name} data-s={i < step ? "done" : i === step ? "now" : undefined} />)}</span>
+                Step {step + 1} of {STEPS.length} · {STEPS[step]}
+              </p>
+            )}
             <p className={reply.length ? "hint" : "hint lead"}>{HINT[state.shift === "incoming" ? "incoming" : state.phase]}</p>
             {key && !key.keySet && <p className="note">Live voice: key not set. The sample handover runs without one.</p>}
           </div>

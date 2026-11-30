@@ -16,6 +16,10 @@
   --color-ink: oklch(21% 0.012 250);
   --color-on-ink: oklch(98.4% 0.003 245);
 
+  /* Brand: a clinical teal, used for the mark, the bed she is on and progress. */
+  --color-brand: oklch(47% 0.08 200);
+  --color-brand-wash: oklch(95.5% 0.02 200);
+
   --color-missing: oklch(52% 0.19 27);
   --color-missing-on-ink: oklch(72% 0.17 27);
   --color-missing-wash: oklch(96.6% 0.018 27);
