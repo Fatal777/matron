@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matron · Pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --paper: oklch(98.4% 0.003 245); --ink: oklch(21% 0.012 250); --muted: oklch(47% 0.012 245);
+    --rule: oklch(88% 0.006 245); --missing: oklch(52% 0.19 27); --pending: oklch(49% 0.11 70); --ok: oklch(48% 0.1 158);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 64px 80px 56px; display: flex; flex-direction: column; page-break-after: always; position: relative; overflow: hidden; }
+  section:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 14px; }
+  h1 { font-size: 76px; line-height: 1; letter-spacing: -0.035em; font-weight: 680; margin: 0; }
+  h2 { font-size: 42px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 660; margin: 0 0 28px; max-width: 1000px; }
+  p, li { font-size: 22px; line-height: 1.45; margin: 0; }
+  p + p { margin-top: 14px; }
+  .lead { font-size: 28px; line-height: 1.35; color: var(--muted); max-width: 900px; margin-top: 24px; }
+  ul, ol { margin: 0; padding-left: 26px; display: grid; gap: 12px; max-width: 1040px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .cols h3, h3 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 12px; letter-spacing: 0.02em; }
+  .big { font-size: 96px; font-weight: 680; letter-spacing: -0.04em; line-height: 1; }
+  .big small { font-size: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); margin-left: 10px; }
+  blockquote { margin: 28px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--ink); font-size: 26px; line-height: 1.4; max-width: 900px; }
+  .src { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.35; }
+  th { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .red { color: var(--missing); font-weight: 600; } .amber { color: var(--pending); font-weight: 600; } .green { color: var(--ok); font-weight: 600; }
+  .note { font-size: 16px; color: var(--muted); margin-top: 18px; max-width: 1000px; }
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: none; }
+  .steps li { border-top: 3px solid var(--ink); padding-top: 14px; font-size: 19px; line-height: 1.4; }
+  .steps b { display: block; font-size: 22px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<section>
+  <p class="kicker">India Runs on Voice · Round 2 · Healthcare</p>
+  <h1>Matron</h1>
+  <p class="lead">Nurses speak the shift handover. Matron writes it down bed by bed, then says aloud what was left unsaid.</p>
+  <div style="margin-top:auto">
+    <p>Live prototype: <b>matron-ten.vercel.app</b></p>
+    <p style="color:var(--muted)">Solo entry. Works in Hindi, English and mixed speech. Malayalam is understood.</p>
+  </div>
+  <div class="foot"><span>Matron</span><span>1</span></div>
+</section>
+
+<section>
+  <p class="kicker">The problem</p>
+  <h2>At every shift change, a nurse hands over her patients from memory, in a hurry, standing up.</h2>
+  <div class="cols">
+    <div>
+      <p>Three times a day the outgoing nurse tells the incoming nurse about every bed: condition, vitals, medicines given and due, tests awaited, risks.</p>
+      <p>In most small and mid-sized Indian hospitals this is spoken at the nursing station or scribbled in a register. Nothing checks that every bed and every item was covered.</p>
+    </div>
+    <div>
+      <p>What gets dropped is rarely dramatic. It is one line: a dose already given, a report still awaited, a fall risk. The next nurse finds out hours later, or does not.</p>
+      <blockquote>“A drug may be given again, or some drug may be missed out.”</blockquote>
+      <p class="src">Study participant, Kerala maternity handover study, PLoS ONE 2022</p>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>2</span></div>
+</section>
+
+<section>
+  <p class="kicker">Evidence</p>
+  <h2>The gap is measured, and the rule already exists.</h2>
+  <div class="cols">
+    <div>
+      <div class="big">6 of 25</div>
+      <p style="margin-top:14px">Median number of handover items actually covered at nursing shift change in a study of maternity wards in Kerala.</p>
+      <p class="src">PLoS ONE, 2022 (PMC9098034)</p>
+    </div>
+    <div>
+      <h3>Already required</h3>
+      <p>NABH hospital standards require a standardised handover at every shift change (standard AAC.12). Hospitals are audited on it, so they already want it to happen. Today the proof is a signed register.</p>
+      <h3 style="margin-top:28px">What is missing</h3>
+      <p>A way to make the handover complete that does not add writing to a nurse who is already late to leave.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>3</span></div>
+</section>
+
+<section>
+  <p class="kicker">Who it is for, and why voice</p>
+  <h2>A ward nurse in a 30 to 200 bed private hospital that still runs on paper.</h2>
+  <div class="cols">
+    <div>
+      <h3>Why she will not type it</h3>
+      <ul>
+        <li>Hands are full and often gloved.</li>
+        <li>She thinks in Hindi or Malayalam mixed with English drug names. Typing that is slow.</li>
+        <li>Handover is already a spoken ritual. Voice adds no new habit.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Why not the big hospitals first</h3>
+      <ul>
+        <li>Large corporate hospitals have electronic records and handover modules.</li>
+        <li>Nursing voice tools from Microsoft, Abridge and Epic assume US English and an electronic record underneath.</li>
+        <li>We found no Indian product for spoken nurse handover. This is our own search, not a market study.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>4</span></div>
+</section>
+
+<section>
+  <p class="kicker">The solution</p>
+  <h2>Tap once, speak as usual. The board fills as she talks.</h2>
+  <ol class="steps">
+    <li><b>1. Start</b>She taps the mic and says “Start handover”. It keeps listening.</li>
+    <li><b>2. Speak each bed</b>She taps a bed or says its number, then talks. Each phrase lands in one of five fields.</li>
+    <li><b>3. Fill what is missing</b>She says “Done”. Matron reads out, bed by bed, what was not said. Missing items turn red.</li>
+    <li><b>4. Confirm</b>She says “Confirm”. The handover is saved with her name and the time.</li>
+  </ol>
+  <p style="margin-top:32px">Pending items stay on the bed. The incoming nurse asks “Bed 6 ka kya pending hai?” and closes a task with “Bed 6, blood report done”.</p>
+  <p class="note">The screen shows one bed in full and all six as tabs with five bars each: dark means said, red means missing. A nurse touches two things only: the bed tabs and the mic.</p>
+  <div class="foot"><span>Matron</span><span>5</span></div>
+</section>
+
+<section>
+  <p class="kicker">Built to be safe before it is clever</p>
+  <h2>The model only listens and files. Plain code decides everything else.</h2>
+  <table>
+    <tr><th style="width:38%">Situation</th><th>What Matron does</th></tr>
+    <tr><td>She gives information with no bed in play</td><td>Asks “Which bed?” and writes nothing until she answers</td></tr>
+    <tr><td>She names a bed the ward does not have</td><td>“This ward has only 6 beds.”</td></tr>
+    <tr><td>A drug name or dose was not heard clearly</td><td>Reads it back: “Did you say Augmentin 1.2 g?” Shown amber until confirmed</td></tr>
+    <tr><td>She corrects herself: “not bed 6, bed 3”</td><td>Moves what was just written and restores the other bed</td></tr>
+    <tr><td>Someone asks what medicine to give</td><td>Refuses: “I only report what was handed over.”</td></tr>
+    <tr><td>Noise, or speech not meant for it</td><td>Ignores it during handover, or asks her to repeat</td></tr>
+  </table>
+  <p class="note">What is missing is computed by ordinary code from the five fields, not guessed by the model. So the list of gaps cannot be invented.</p>
+  <div class="foot"><span>Matron</span><span>6</span></div>
+</section>
+
+<section>
+  <p class="kicker">Prototype status, stated plainly</p>
+  <h2>What works today, and what has not been proven.</h2>
+  <div class="cols">
+    <div>
+      <h3 class="green">Working and checked</h3>
+      <ul>
+        <li>Live link, opens with no sign-in and no key.</li>
+        <li>Sample handover plays the whole flow in a recorded human voice.</li>
+        <li>With a key: live Hinglish speech fills fields phrase by phrase.</li>
+        <li>Gap detection, refusals, next-shift questions, automated logic test.</li>
+        <li>Runs with one command: <b>docker compose up</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="red">Not yet proven</h3>
+      <ul>
+        <li>Real nurses in a real ward. Testing used computer-generated speech and the builder's own voice.</li>
+        <li>Heavy ward noise and several people talking.</li>
+        <li>Malayalam accuracy. Replies are in English or Hinglish only.</li>
+        <li>Patients are invented. Notes stay in the browser; there is no hospital database yet.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>7</span></div>
+</section>
+
+<section>
+  <p class="kicker">Market</p>
+  <h2>Start where handover is already audited and still on paper.</h2>
+  <div class="cols">
+    <div>
+      <div class="big">~4,650<small>hospitals</small></div>
+      <p style="margin-top:14px">NABH-accredited hospitals in India, each required to show a standardised handover every shift.</p>
+      <div class="big" style="margin-top:28px">~46 lakh<small>nursing staff</small></div>
+      <p style="margin-top:14px">Registered nursing personnel in India.</p>
+      <p class="src">Both figures are from public summaries and were not independently verified by us.</p>
+    </div>
+    <div>
+      <h3>Who pays</h3>
+      <p>The hospital, per ward per month. The buyer is the nursing superintendent or quality head who answers for the NABH audit.</p>
+      <h3 style="margin-top:24px">Why they would</h3>
+      <p>A saved, time-stamped, complete handover for every shift is audit evidence they now assemble by hand.</p>
+      <h3 style="margin-top:24px">Price</h3>
+      <p>Not tested. Running cost per handover is small (next slide), which leaves room to find out.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>8</span></div>
+</section>
+
+<section>
+  <p class="kicker">Dependencies and cost</p>
+  <h2>Two rented models, one file to swap them.</h2>
+  <table>
+    <tr><th style="width:24%">Part</th><th style="width:30%">What we use</th><th>Cost and availability</th></tr>
+    <tr><td>Understanding speech</td><td>Google Gemini 3.5 Flash-Lite, audio in, structured fields out</td><td>Measured in testing: about 0.05 US cents per spoken phrase at list price. A six-bed handover is roughly 30 phrases, so under 2 US cents.</td></tr>
+    <tr><td>Speaking replies</td><td>Google Gemini 3.8 Flash-Lite TTS</td><td>All 168 fixed replies are recorded once and shipped with the app: no cost, no delay. Only free-text replies are generated live, about 6 seconds each.</td></tr>
+    <tr><td>Hosting</td><td>Vercel, or any machine with Docker</td><td>Free tier for the prototype.</td></tr>
+    <tr><td>Device</td><td>Any phone or tablet browser with a microphone</td><td>Nothing to install.</td></tr>
+  </table>
+  <p class="note">Risk: one supplier. Prices or access can change, and the service can be down. All model calls live in one file, so another audio-capable model can replace it. If the service is unreachable, Matron says so, keeps what was already captured, and the ward falls back to the register it uses today.</p>
+  <p class="note">Wispr Flow was used to dictate the idea and prompts in Round 1. The product itself does not depend on it.</p>
+  <div class="foot"><span>Matron</span><span>9</span></div>
+</section>
+
+<section>
+  <p class="kicker">Risks</p>
+  <h2>What could go wrong, and what we do about it.</h2>
+  <table>
+    <tr><th style="width:30%">Risk</th><th>Answer today</th><th style="width:32%">Still open</th></tr>
+    <tr><td>Patient data leaves the hospital as audio</td><td>Audio is sent for understanding and not stored by the app. Notes stay on the device.</td><td>Needs a data agreement, India-region or on-premise processing, and a consent position under the DPDP Act before any real patient.</td></tr>
+    <tr><td>A drug or dose is misheard</td><td>Uncertain drugs are read back and held amber until confirmed.</td><td>The model can be wrong without being unsure. Needs testing against real ward speech.</td></tr>
+    <tr><td>Information lands on the wrong bed</td><td>The bed being spoken about is always shown. No bed in play means it asks.</td><td>A nurse who moves on without naming or tapping the next bed.</td></tr>
+    <tr><td>Nurses see it as surveillance</td><td>It records what was handed over, not who was at fault.</td><td>Has to be earned ward by ward. We have no evidence yet either way.</td></tr>
+    <tr><td>No internet in the ward</td><td>Clear spoken and written message; captured notes are kept.</td><td>No offline mode.</td></tr>
+  </table>
+  <div class="foot"><span>Matron</span><span>10</span></div>
+</section>
+
+<section>
+  <p class="kicker">Launch plan</p>
+  <h2>One ward, two weeks, one number.</h2>
+  <div class="cols">
+    <div>
+      <ol>
+        <li><b>Weeks 1 to 2.</b> Sit through real handovers in one hospital. Change the five fields to what nurses there actually say.</li>
+        <li><b>Weeks 3 to 4.</b> Pilot in one ward, alongside the paper register, with invented or de-identified data until the data agreement is signed.</li>
+        <li><b>Month 2.</b> Add Malayalam replies and the ward's own bed list. Measure again.</li>
+        <li><b>Month 3.</b> Second ward in the same hospital, then a second hospital through the same nursing superintendent network.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>The one number</h3>
+      <p>Items covered per bed at handover, counted the same way as the Kerala study, before and after.</p>
+      <h3 style="margin-top:24px">What would stop us</h3>
+      <p>If nurses in the pilot ward stop using it within a week, or if misheard drug names cannot be brought near zero with read-back, the product is not ready and we say so.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Matron</span><span>11</span></div>
+</section>
+
+<section>
+  <p class="kicker">Summary</p>
+  <h2>Handover is already spoken. Matron makes sure it is complete.</h2>
+  <ul>
+    <li>A specific daily problem with published evidence: a median of 6 of 25 items covered.</li>
+    <li>Voice is the natural input: hands busy, mixed language, an existing spoken ritual.</li>
+    <li>A working prototype that fills the board live and reads back what was missed.</li>
+    <li>Safe by construction: the model files what it hears, code decides what is missing.</li>
+    <li>Honest about what is unproven: real wards, noise, Malayalam, patient data.</li>
+  </ul>
+  <p style="margin-top:36px">Try it: <b>matron-ten.vercel.app</b> · tap <b>Play sample</b></p>
+  <div class="foot"><span>Matron</span><span>12</span></div>
+</section>
+
+</body>
+</html>

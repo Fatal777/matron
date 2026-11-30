@@ -1,0 +1,12 @@
+# Start with: docker compose up
+# No .env file is needed. Without a key the app opens and the sample handover
+# works; live voice shows "key not set".
+services:
+  matron:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      BUDGET_USD: ${BUDGET_USD:-5}

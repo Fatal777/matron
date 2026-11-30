@@ -1,0 +1,4 @@
+public/voice/*.wav
+.env*
+.usage.json
+docs
